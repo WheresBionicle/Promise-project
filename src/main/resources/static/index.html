@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анти-прокрастинация</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Авторизация -->
+        <div id="auth-section" class="section">
+            <div class="auth-container">
+                <h1>🎯 Анти-прокрастинация</h1>
+                <p class="subtitle">Микро-обещания для больших изменений</p>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showLogin()">Вход</button>
+                    <button class="tab-btn" onclick="showRegister()">Регистрация</button>
+                </div>
+
+                <!-- Форма входа -->
+                <div id="login-form" class="auth-form">
+                    <input type="text" id="login-username" placeholder="Имя пользователя" required>
+                    <input type="password" id="login-password" placeholder="Пароль" required>
+                    <button onclick="login()" class="btn btn-primary">Войти</button>
+                </div>
+
+                <!-- Форма регистрации -->
+                <div id="register-form" class="auth-form" style="display: none;">
+                    <input type="text" id="register-username" placeholder="Имя пользователя" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Пароль (мин. 6 символов)" required>
+                    <button onclick="register()" class="btn btn-primary">Зарегистрироваться</button>
+                </div>
+
+                <div id="auth-error" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Основное приложение -->
+        <div id="app-section" class="section" style="display: none;">
+            <header>
+                <h1>🎯 Мои обещания</h1>
+                <div class="user-info">
+                    <span id="user-name"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Выйти</button>
+                </div>
+            </header>
+
+            <!-- Статистика -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value" id="completion-rate">-</div>
+                    <div class="stat-label">Выполнено</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="current-streak">-</div>
+                    <div class="stat-label">Текущая серия</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-promises">-</div>
+                    <div class="stat-label">Всего обещаний</div>
+                </div>
+            </div>
+
+            <!-- Создание обещания -->
+            <div class="create-promise">
+                <h2>Новое обещание</h2>
+                <div class="promise-form">
+                    <input type="text" id="promise-description" placeholder="Что я обещаю сделать? (например: 10 минут читать документацию)" required>
+                    <div class="duration-selector">
+                        <label>Длительность:</label>
+                        <select id="promise-duration">
+                            <option value="5">5 минут</option>
+                            <option value="10" selected>10 минут</option>
+                            <option value="15">15 минут</option>
+                        </select>
+                    </div>
+                    <button onclick="createPromise()" class="btn btn-primary">Создать обещание</button>
+                </div>
+            </div>
+
+            <!-- Список обещаний -->
+            <div class="promises-section">
+                <h2>Мои обещания</h2>
+                <div id="promises-list" class="promises-list"></div>
+            </div>
+
+            <!-- Частые провалы -->
+            <div class="failures-section">
+                <h2>Частые провалы</h2>
+                <div id="failures-list" class="failures-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
